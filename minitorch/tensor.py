@@ -97,17 +97,17 @@ class Tensor:
         self.f = backend
 
     def requires_grad_(self, x: bool) -> None:
-        self.history = History()
+        pass
 
     def requires_grad(self) -> bool:
-        return self.history is not None
+        pass
 
     def to_numpy(self) -> npt.NDArray[np.float64]:
         """
         Returns:
              Converted to numpy array
         """
-        return self.contiguous()._tensor._storage.reshape(self.shape)
+        pass
 
     # Properties
     @property
@@ -116,7 +116,7 @@ class Tensor:
         Returns:
              shape of the tensor
         """
-        return self._tensor.shape
+        pass
 
     @property
     def size(self) -> int:
@@ -124,7 +124,7 @@ class Tensor:
         Returns:
              int : size of the tensor
         """
-        return self._tensor.size
+        pass
 
     @property
     def dims(self) -> int:
@@ -132,16 +132,11 @@ class Tensor:
         Returns:
              int : dimensionality of the tensor
         """
-        return self._tensor.dims
+        pass
 
     def _ensure_tensor(self, b: TensorLike) -> Tensor:
         "Turns a python number into a tensor with the same backend."
-        if isinstance(b, (int, float)):
-            c = Tensor.make([b], (1,), backend=self.backend)
-        else:
-            b._type_(self.backend)
-            c = b
-        return c
+        pass
 
     # Functions
     def __add__(self, b: TensorLike) -> Tensor:
@@ -182,56 +177,45 @@ class Tensor:
         return self * b
 
     def all(self, dim: Optional[int] = None) -> Tensor:
-        if dim is None:
-            return All.apply(self.view(self.size), self._ensure_tensor(0))
-        else:
-            return All.apply(self, self._ensure_tensor(dim))
+        pass
 
     def is_close(self, y: Tensor) -> Tensor:
-        return IsClose.apply(self, y)
+        pass
 
     def sigmoid(self) -> Tensor:
-        return Sigmoid.apply(self)
+        pass
 
     def relu(self) -> Tensor:
-        return ReLU.apply(self)
+        pass
 
     def log(self) -> Tensor:
-        return Log.apply(self)
+        pass
 
     def exp(self) -> Tensor:
-        return Exp.apply(self)
+        pass
 
     def item(self) -> float:
-        assert self.size == 1
-        x: float = self._tensor._storage[0]
-        return x
+        pass
 
     def sum(self, dim: Optional[int] = None) -> Tensor:
         "Compute the sum over dimension `dim`"
-        if dim is None:
-            return Sum.apply(self.contiguous().view(self.size), self._ensure_tensor(0))
-        else:
-            return Sum.apply(self, self._ensure_tensor(dim))
+        pass
 
     def mean(self, dim: Optional[int] = None) -> Tensor:
         "Compute the mean over dimension `dim`"
-        if dim is not None:
-            return self.sum(dim) / self.shape[dim]
-        else:
-            return self.sum() / self.size
+        pass
 
     def permute(self, *order: int) -> Tensor:
         "Permute tensor dimensions to *order"
-        return Permute.apply(self, tensor(list(order)))
+        pass
 
     def view(self, *shape: int) -> Tensor:
         "Change the shape of the tensor to a new shape with the same size"
-        return View.apply(self, tensor(list(shape)))
+        pass
 
     def contiguous(self) -> Tensor:
         "Return a contiguous tensor with the same data"
-        return Copy.apply(self)
+        pass
 
     def __repr__(self) -> str:
         return self._tensor.to_string()
@@ -246,12 +230,10 @@ class Tensor:
 
     # Internal methods used for autodiff.
     def _type_(self, backend: TensorBackend) -> None:
-        self.backend = backend
-        if backend.cuda:  # pragma: no cover
-            self._tensor.to_cuda_()
+        pass
 
     def _new(self, tensor_data: TensorData) -> Tensor:
-        return Tensor(tensor_data, backend=self.backend)
+        pass
 
     @staticmethod
     def make(
@@ -261,7 +243,7 @@ class Tensor:
         backend: Optional[TensorBackend] = None,
     ) -> Tensor:
         "Create a new tensor from data"
-        return Tensor(TensorData(storage, shape, strides), backend=backend)
+        pass
 
     def expand(self, other: Tensor) -> Tensor:
         """
@@ -277,34 +259,12 @@ class Tensor:
             Expanded version of `other` with the right derivatives
 
         """
-
-        # Case 1: Both the same shape.
-        if self.shape == other.shape:
-            return other
-
-        # Case 2: Backward is a smaller than self. Broadcast up.
-        true_shape = TensorData.shape_broadcast(self.shape, other.shape)
-        buf = self.zeros(true_shape)
-        self.backend.id_map(other, buf)
-        if self.shape == true_shape:
-            return buf
-
-        # Case 3: Still different, reduce extra dims.
-        out = buf
-        orig_shape = [1] * (len(out.shape) - len(self.shape)) + list(self.shape)
-        for dim, shape in enumerate(out.shape):
-            if orig_shape[dim] == 1 and shape != 1:
-                out = self.backend.add_reduce(out, dim)
-        assert out.size == self.size, f"{out.shape} {self.shape}"
-        # START CODE CHANGE (2021)
-        return Tensor.make(out._tensor._storage, self.shape, backend=self.backend)
+        pass
         # END CODE CHANGE (2021)
 
     def zeros(self, shape: Optional[UserShape] = None) -> Tensor:
         def zero(shape: UserShape) -> Tensor:
-            return Tensor.make(
-                [0.0] * int(operators.prod(shape)), shape, backend=self.backend
-            )
+            pass
 
         if shape is None:
             out = zero(self.shape)
@@ -314,10 +274,10 @@ class Tensor:
         return out
 
     def tuple(self) -> Tuple[Storage, Shape, Strides]:
-        return self._tensor.tuple()
+        pass
 
     def detach(self) -> Tensor:
-        return Tensor(self._tensor, backend=self.backend)
+        pass
 
     # Variable elements for backprop
 
@@ -329,46 +289,27 @@ class Tensor:
         Args:
             x : value to be accumulated
         """
-        assert self.is_leaf(), "Only leaf variables can have derivatives."
-        if self.grad is None:
-            self.grad = Tensor.make(
-                [0] * int(operators.prod(self.shape)), self.shape, backend=self.backend
-            )
-        self.grad += x
+        pass
 
     def is_leaf(self) -> bool:
         "True if this variable created by the user (no `last_fn`)"
-        return self.history is not None and self.history.last_fn is None
+        pass
 
     def is_constant(self) -> bool:
-        return self.history is None
+        pass
 
     @property
     def parents(self) -> Iterable[Variable]:
-        assert self.history is not None
-        return self.history.inputs
+        pass
 
     def chain_rule(self, d_output: Any) -> Iterable[Tuple[Variable, Any]]:
-        h = self.history
-        assert h is not None
-        assert h.last_fn is not None
-        assert h.ctx is not None
-
-        x = h.last_fn._backward(h.ctx, d_output)
-        assert len(x) == len(h.inputs), f"Bug in function {h.last_fn}"
-        return [
-            (inp, inp.expand(self._ensure_tensor(d_in)))
-            for inp, d_in in zip(h.inputs, x)
-        ]
+        pass
 
     def backward(self, grad_output: Optional[Tensor] = None) -> None:
-        if grad_output is None:
-            assert self.shape == (1,), "Must provide grad_output if non-scalar"
-            grad_output = Tensor.make([1.0], (1,), backend=self.backend)
-        backpropagate(self, grad_output)
+        pass
 
     def zero_grad_(self) -> None:  # pragma: no cover
         """
         Reset the derivative on this variable.
         """
-        self.grad = None
+        pass

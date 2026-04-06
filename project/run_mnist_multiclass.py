@@ -16,8 +16,7 @@ H, W = 28, 28
 
 
 def RParam(*shape):
-    r = 0.1 * (minitorch.rand(shape, backend=BACKEND) - 0.5)
-    return minitorch.Parameter(r)
+    pass
 
 
 class Linear(minitorch.Module):
@@ -28,10 +27,7 @@ class Linear(minitorch.Module):
         self.out_size = out_size
 
     def forward(self, x):
-        batch, in_size = x.shape
-        return (
-            x.view(batch, in_size) @ self.weights.value.view(in_size, self.out_size)
-        ).view(batch, self.out_size) + self.bias.value
+        pass
 
 
 class Conv2d(minitorch.Module):
@@ -42,8 +38,7 @@ class Conv2d(minitorch.Module):
 
     def forward(self, input):
         # ASSIGN4.5
-        out = minitorch.conv2d(input, self.weights.value) + self.bias.value
-        return out
+        pass
         # END ASSIGN4.5
 
 
@@ -78,16 +73,7 @@ class Network(minitorch.Module):
 
     def forward(self, x):
         # ASSIGN4.5
-        x = self.conv1(x).relu()
-        self.mid = x
-        x = self.conv2(x).relu()
-        self.out = x
-        x = minitorch.avgpool2d(x, (4, 4))
-        x = self.linear1(x.view(BATCH, 392)).relu()
-        x = minitorch.dropout(x, 0.25, self.mode == "eval")
-        x = self.linear2(x)
-        x = minitorch.logsoftmax(x, dim=1)
-        return x
+        pass
         # END ASSIGN4.5
 
 
@@ -104,7 +90,7 @@ def make_mnist(start, stop):
 
 
 def default_log_fn(epoch, total_loss, correct, total, losses, model):
-    print(f"Epoch {epoch} loss {total_loss} valid acc {correct}/{total}")
+    pass
 
 
 class ImageTrain:
@@ -112,7 +98,7 @@ class ImageTrain:
         self.model = Network()
 
     def run_one(self, x):
-        return self.model.forward(minitorch.tensor([x], backend=BACKEND))
+        pass
 
     def train(
         self, data_train, data_val, learning_rate, max_epochs=500, log_fn=default_log_fn

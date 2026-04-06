@@ -91,10 +91,8 @@ class Context:
 
     def save_for_backward(self, *values: Any) -> None:
         "Store the given `values` if they need to be used during backpropagation."
-        if self.no_grad:
-            return
-        self.saved_values = values
+        pass
 
     @property
     def saved_tensors(self) -> Tuple[Any, ...]:
-        return self.saved_values
+        pass

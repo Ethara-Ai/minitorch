@@ -6,9 +6,7 @@ img_id_counter = 0
 
 
 def get_image_id():
-    global img_id_counter
-    img_id_counter += 1
-    return img_id_counter
+    pass
 
 
 def get_img_tag(src, width=None):
@@ -34,11 +32,4 @@ def get_img_tag(src, width=None):
 
 
 def render_function(fn):
-    st.markdown(
-        """
-```python
-%s
-
-```"""
-        % inspect.getsource(fn)
-    )
+    pass

@@ -9,8 +9,7 @@ BACKEND = minitorch.TensorBackend(minitorch.FastOps)
 
 
 def RParam(*shape):
-    r = 0.1 * (minitorch.rand(shape, backend=BACKEND) - 0.5)
-    return minitorch.Parameter(r)
+    pass
 
 
 class Linear(minitorch.Module):
@@ -21,10 +20,7 @@ class Linear(minitorch.Module):
         self.out_size = out_size
 
     def forward(self, x):
-        batch, in_size = x.shape
-        return (
-            x.view(batch, in_size) @ self.weights.value.view(in_size, self.out_size)
-        ).view(batch, self.out_size) + self.bias.value
+        pass
 
 
 class Conv1d(minitorch.Module):
@@ -35,8 +31,7 @@ class Conv1d(minitorch.Module):
 
     def forward(self, input):
         # ASSIGN4.5
-        out = minitorch.conv1d(input, self.weights.value) + self.bias.value
-        return out
+        pass
         # END ASSIGN4.5
 
 
@@ -75,40 +70,17 @@ class CNNSentimentKim(minitorch.Module):
         """
         embeddings tensor: [batch x sentence length x embedding dim]
         """
-        # ASSIGN4.5
-        # permute embedding dim to input channels dim for conv layer
-        x = embeddings.permute(0, 2, 1)
-        x1 = self.conv1(x).relu()
-        x2 = self.conv2(x).relu()
-        x3 = self.conv3(x).relu()
-        # Max over each feature map
-        x = minitorch.max(x1, 2) + minitorch.max(x2, 2) + minitorch.max(x3, 2)
-        x = self.linear(x.view(x.shape[0], self.feature_map_size))
-        x = minitorch.dropout(x, self.dropout, self.mode == "eval")
-        # Apply sigmoid and view as batch size
-        return x.sigmoid().view(x.shape[0])
+        pass
         # END ASSIGN4.5
 
 
 # Evaluation helper methods
 def get_predictions_array(y_true, model_output):
-    predictions_array = []
-    for j, logit in enumerate(model_output.to_numpy()):
-        true_label = y_true[j]
-        if logit > 0.5:
-            predicted_label = 1.0
-        else:
-            predicted_label = 0
-        predictions_array.append((true_label, predicted_label, logit))
-    return predictions_array
+    pass
 
 
 def get_accuracy(predictions_array):
-    correct = 0
-    for (y_true, y_pred, logit) in predictions_array:
-        if y_true == y_pred:
-            correct += 1
-    return correct / len(predictions_array)
+    pass
 
 
 best_val = 0.0
@@ -123,14 +95,7 @@ def default_log_fn(
     validation_predictions,
     validation_accuracy,
 ):
-    global best_val
-    best_val = (
-        best_val if best_val > validation_accuracy[-1] else validation_accuracy[-1]
-    )
-    print(f"Epoch {epoch}, loss {train_loss}, train accuracy: {train_accuracy[-1]:.2%}")
-    if len(validation_predictions) > 0:
-        print(f"Validation accuracy: {validation_accuracy[-1]:.2%}")
-        print(f"Best Valid accuracy: {best_val:.2%}")
+    pass
 
 
 class SentenceSentimentTrain:
@@ -218,25 +183,7 @@ class SentenceSentimentTrain:
 def encode_sentences(
     dataset, N, max_sentence_len, embeddings_lookup, unk_embedding, unks
 ):
-    Xs = []
-    ys = []
-    for sentence in dataset["sentence"][:N]:
-        # pad with 0s to max sentence length in order to enable batching
-        # TODO: move padding to training code
-        sentence_embedding = [[0] * embeddings_lookup.d_emb] * max_sentence_len
-        for i, w in enumerate(sentence.split()):
-            sentence_embedding[i] = [0] * embeddings_lookup.d_emb
-            if w in embeddings_lookup:
-                sentence_embedding[i][:] = embeddings_lookup.emb(w)
-            else:
-                # use random embedding for unks
-                unks.add(w)
-                sentence_embedding[i][:] = unk_embedding
-        Xs.append(sentence_embedding)
-
-    # load labels
-    ys = dataset["label"][:N]
-    return Xs, ys
+    pass
 
 
 def encode_sentiment_data(dataset, pretrained_embeddings, N_train, N_val=0):

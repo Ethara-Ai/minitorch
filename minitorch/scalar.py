@@ -150,31 +150,21 @@ class Scalar:
         Args:
             x: value to be accumulated
         """
-        assert self.is_leaf(), "Only leaf variables can have derivatives."
-        if self.derivative is None:
-            self.derivative = 0.0
-        self.derivative += x
+        pass
 
     def is_leaf(self) -> bool:
         "True if this variable created by the user (no `last_fn`)"
-        return self.history is not None and self.history.last_fn is None
+        pass
 
     def is_constant(self) -> bool:
-        return self.history is None
+        pass
 
     @property
     def parents(self) -> Iterable[Variable]:
-        assert self.history is not None
-        return self.history.inputs
+        pass
 
     def chain_rule(self, d_output: Any) -> Iterable[Tuple[Variable, Any]]:
-        h = self.history
-        assert h is not None
-        assert h.last_fn is not None
-        assert h.ctx is not None
-
-        # TODO: Implement for Task 1.3.
-        raise NotImplementedError('Need to implement for Task 1.3')
+        pass
 
     def backward(self, d_output: Optional[float] = None) -> None:
         """
@@ -184,9 +174,7 @@ class Scalar:
             d_output (number, opt): starting derivative to backpropagate through the model
                                    (typically left out, and assumed to be 1.0).
         """
-        if d_output is None:
-            d_output = 1.0
-        backpropagate(self, d_output)
+        pass
 
 
 def derivative_check(f: Any, *scalars: Scalar) -> None:
@@ -198,21 +186,4 @@ def derivative_check(f: Any, *scalars: Scalar) -> None:
         f : function from n-scalars to 1-scalar.
         *scalars  : n input scalar values.
     """
-    out = f(*scalars)
-    out.backward()
-
-    err_msg = """
-Derivative check at arguments f(%s) and received derivative f'=%f for argument %d,
-but was expecting derivative f'=%f from central difference."""
-    for i, x in enumerate(scalars):
-        check = central_difference(f, *scalars, arg=i)
-        print(str([x.data for x in scalars]), x.derivative, i, check)
-        assert x.derivative is not None
-        np.testing.assert_allclose(
-            x.derivative,
-            check.data,
-            1e-2,
-            1e-2,
-            err_msg=err_msg
-            % (str([x.data for x in scalars]), x.derivative, i, check.data),
-        )
+    pass

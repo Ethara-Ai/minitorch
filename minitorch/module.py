@@ -26,8 +26,7 @@ class Module:
 
     def modules(self) -> Sequence[Module]:
         "Return the direct child modules of this module."
-        m: Dict[str, Module] = self.__dict__["_modules"]
-        return list(m.values())
+        pass
 
     def train(self) -> None:
         "Set the mode of this module and all descendent modules to `train`."
@@ -66,9 +65,7 @@ class Module:
         Returns:
             Newly created parameter.
         """
-        val = Parameter(v, k)
-        self.__dict__["_parameters"][k] = val
-        return val
+        pass
 
     def __setattr__(self, key: str, val: Parameter) -> None:
         if isinstance(val, Parameter):
@@ -91,14 +88,7 @@ class Module:
 
     def __repr__(self) -> str:
         def _addindent(s_: str, numSpaces: int) -> str:
-            s2 = s_.split("\n")
-            if len(s2) == 1:
-                return s_
-            first = s2.pop(0)
-            s2 = [(numSpaces * " ") + line for line in s2]
-            s = "\n".join(s2)
-            s = first + "\n" + s
-            return s
+            pass
 
         child_lines = []
 
@@ -135,11 +125,7 @@ class Parameter:
 
     def update(self, x: Any) -> None:
         "Update the parameter value."
-        self.value = x
-        if hasattr(x, "requires_grad_"):
-            self.value.requires_grad_(True)
-            if self.name:
-                self.value.name = self.name
+        pass
 
     def __repr__(self) -> str:
         return repr(self.value)

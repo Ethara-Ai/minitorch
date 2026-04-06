@@ -25,9 +25,7 @@ class Network(minitorch.Module):
 
     def forward(self, x):
         # ASSIGN1.5
-        h = self.layer1.forward(x).relu()
-        h = self.layer2.forward(h).relu()
-        return self.layer3.forward(h).sigmoid()
+        pass
         # END ASSIGN2.5
 
 
@@ -44,11 +42,7 @@ class MMLinear(minitorch.Module):
 
     def forward(self, x):
         # ASSIGN3.5
-        batch, in_size = x.shape
-        return minitorch.matmul(
-            x.view(batch, 1, in_size),
-            self.weights.value.view(1, in_size, self.out_size),
-        ).view(batch, self.out_size) + self.bias.value.view(1, self.out_size)
+        pass
         # END ASSIGN3.5
 
 
@@ -63,8 +57,7 @@ class Conv2d(minitorch.Module):
         self.bias = minitorch.Parameter(0.1 * (r - 0.5))
 
     def forward(self, input):
-        out = minitorch.Conv2dFun.apply(input, self.weights.value) + self.bias.value
-        return out
+        pass
 
 
 class Network2(minitorch.Module):
@@ -80,14 +73,7 @@ class Network2(minitorch.Module):
         self.out = None
 
     def forward(self, x):
-        x = self.conv1(x).relu()
-        self.mid = x
-        x = self.conv2(x).relu()
-        self.out = x
-        x = minitorch.avgpool2d(x, (4, 4))
-        x = self.linear1(x.view(BATCH, 392)).relu()
-        x = self.linear2(x).sigmoid()
-        return x
+        pass
 
 
 ys = []

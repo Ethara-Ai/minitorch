@@ -45,18 +45,16 @@ if module_selection == "Module 0":
     from run_manual import ManualTrain
 
     def render_run_manual_interface():
-        st.header("Module 0 - Manual")
-        render_train_interface(ManualTrain, False, False, True)
+        pass
 
     def render_m0_sandbox():
-        return render_math_sandbox(False)
+        pass
 
     PAGES["Math Sandbox"] = render_m0_sandbox
     PAGES["Module Sandbox"] = render_module_sandbox
 
     def render_run_torch_interface():
-        st.header("Demo - Torch")
-        render_train_interface(TorchTrain, False)
+        pass
 
     PAGES["Torch Example"] = render_run_torch_interface
     PAGES["Module 0: Manual"] = render_run_manual_interface
@@ -66,11 +64,10 @@ if module_selection == "Module 1":
     from show_expression_interface import render_show_expression
 
     def render_m1_sandbox():
-        return render_math_sandbox(True)
+        pass
 
     def render_run_scalar_interface():
-        st.header("Module 1 - Scalars")
-        render_train_interface(ScalarTrain)
+        pass
 
     PAGES["Scalar Sandbox"] = render_m1_sandbox
     PAGES["Autodiff Sandbox"] = render_show_expression
@@ -82,11 +79,10 @@ if module_selection == "Module 2":
     from tensor_interface import render_tensor_sandbox
 
     def render_run_tensor_interface():
-        st.header("Module 2 - Tensors")
-        render_train_interface(TensorTrain)
+        pass
 
     def render_m2_sandbox():
-        return render_math_sandbox(True, True)
+        pass
 
     PAGES["Tensor Sandbox"] = lambda: render_tensor_sandbox(hide_function_defs)
     PAGES["Tensor Math Sandbox"] = render_m2_sandbox
@@ -98,8 +94,7 @@ if module_selection == "Module 3":
     from run_fast_tensor import FastTrain
 
     def render_run_fast_interface():
-        st.header("Module 3 - Efficient")
-        render_train_interface(FastTrain, False)
+        pass
 
     PAGES["Module 3: Efficient"] = render_run_fast_interface
 

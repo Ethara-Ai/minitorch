@@ -13,8 +13,7 @@ class Network(minitorch.Module):
         self.linear = Linear(2, 1)
 
     def forward(self, x):
-        y = self.linear(x)
-        return minitorch.operators.sigmoid(y[0])
+        pass
 
 
 class Linear(minitorch.Module):
@@ -34,11 +33,7 @@ class Linear(minitorch.Module):
             self.bias.append(b)
 
     def forward(self, inputs):
-        y = [b.value for b in self.bias]
-        for i, x in enumerate(inputs):
-            for j in range(len(y)):
-                y[j] = y[j] + x * self.weights[i][j].value
-        return y
+        pass
 
 
 class ManualTrain:
@@ -46,4 +41,4 @@ class ManualTrain:
         self.model = Network()
 
     def run_one(self, x):
-        return self.model.forward((x[0], x[1]))
+        pass

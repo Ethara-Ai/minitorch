@@ -123,16 +123,7 @@ class SimpleOps(TensorOps):
         Returns:
             new tensor data
         """
-
-        f = tensor_map(fn)
-
-        def ret(a: Tensor, out: Optional[Tensor] = None) -> Tensor:
-            if out is None:
-                out = a.zeros(a.shape)
-            f(*out.tuple(), *a.tuple())
-            return out
-
-        return ret
+        pass
 
     @staticmethod
     def zip(
@@ -165,19 +156,7 @@ class SimpleOps(TensorOps):
         Returns:
             :class:`TensorData` : new tensor data
         """
-
-        f = tensor_zip(fn)
-
-        def ret(a: "Tensor", b: "Tensor") -> "Tensor":
-            if a.shape != b.shape:
-                c_shape = shape_broadcast(a.shape, b.shape)
-            else:
-                c_shape = a.shape
-            out = a.zeros(c_shape)
-            f(*out.tuple(), *a.tuple(), *b.tuple())
-            return out
-
-        return ret
+        pass
 
     @staticmethod
     def reduce(
@@ -208,15 +187,7 @@ class SimpleOps(TensorOps):
         f = tensor_reduce(fn)
 
         def ret(a: "Tensor", dim: int) -> "Tensor":
-            out_shape = list(a.shape)
-            out_shape[dim] = 1
-
-            # Other values when not sum.
-            out = a.zeros(tuple(out_shape))
-            out._tensor._storage[:] = start
-
-            f(*out.tuple(), *a.tuple(), dim)
-            return out
+            pass
 
         return ret
 

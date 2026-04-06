@@ -34,31 +34,12 @@ class FastOps(TensorOps):
     @staticmethod
     def map(fn: Callable[[float], float]) -> MapProto:
         "See `tensor_ops.py`"
-
-        # This line JIT compiles your tensor_map
-        f = tensor_map(njit()(fn))
-
-        def ret(a: Tensor, out: Optional[Tensor] = None) -> Tensor:
-            if out is None:
-                out = a.zeros(a.shape)
-            f(*out.tuple(), *a.tuple())
-            return out
-
-        return ret
+        pass
 
     @staticmethod
     def zip(fn: Callable[[float, float], float]) -> Callable[[Tensor, Tensor], Tensor]:
         "See `tensor_ops.py`"
-
-        f = tensor_zip(njit()(fn))
-
-        def ret(a: Tensor, b: Tensor) -> Tensor:
-            c_shape = shape_broadcast(a.shape, b.shape)
-            out = a.zeros(c_shape)
-            f(*out.tuple(), *a.tuple(), *b.tuple())
-            return out
-
-        return ret
+        pass
 
     @staticmethod
     def reduce(
@@ -68,15 +49,7 @@ class FastOps(TensorOps):
         f = tensor_reduce(njit()(fn))
 
         def ret(a: Tensor, dim: int) -> Tensor:
-            out_shape = list(a.shape)
-            out_shape[dim] = 1
-
-            # Other values when not sum.
-            out = a.zeros(tuple(out_shape))
-            out._tensor._storage[:] = start
-
-            f(*out.tuple(), *a.tuple(), dim)
-            return out
+            pass
 
         return ret
 
@@ -104,29 +77,7 @@ class FastOps(TensorOps):
         Returns:
             New tensor data
         """
-
-        # Make these always be a 3 dimensional multiply
-        both_2d = 0
-        if len(a.shape) == 2:
-            a = a.contiguous().view(1, a.shape[0], a.shape[1])
-            both_2d += 1
-        if len(b.shape) == 2:
-            b = b.contiguous().view(1, b.shape[0], b.shape[1])
-            both_2d += 1
-        both_2d = both_2d == 2
-
-        ls = list(shape_broadcast(a.shape[:-2], b.shape[:-2]))
-        ls.append(a.shape[-2])
-        ls.append(b.shape[-1])
-        assert a.shape[-1] == b.shape[-2]
-        out = a.zeros(tuple(ls))
-
-        tensor_matrix_multiply(*out.tuple(), *a.tuple(), *b.tuple())
-
-        # Undo 3d if we added it.
-        if both_2d:
-            out = out.view(out.shape[1], out.shape[2])
-        return out
+        pass
 
 
 # Implementations
@@ -279,11 +230,7 @@ def _tensor_matrix_multiply(
     Returns:
         None : Fills in `out`
     """
-    a_batch_stride = a_strides[0] if a_shape[0] > 1 else 0
-    b_batch_stride = b_strides[0] if b_shape[0] > 1 else 0
-
-    # TODO: Implement for Task 3.2.
-    raise NotImplementedError('Need to implement for Task 3.2')
+    pass
 
 
 tensor_matrix_multiply = njit(parallel=True, fastmath=True)(_tensor_matrix_multiply)

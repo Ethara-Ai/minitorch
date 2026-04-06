@@ -18,9 +18,7 @@ class Network(minitorch.Module):
         # END ASSIGN1.5
 
     def forward(self, x):
-        middle = [h.relu() for h in self.layer1.forward(x)]
-        end = [h.relu() for h in self.layer2.forward(middle)]
-        return self.layer3.forward(end)[0].sigmoid()
+        pass
 
 
 class Linear(minitorch.Module):
@@ -45,16 +43,12 @@ class Linear(minitorch.Module):
 
     def forward(self, inputs):
         # ASSIGN1.5
-        y = [b.value for b in self.bias]
-        for i, x in enumerate(inputs):
-            for j in range(len(y)):
-                y[j] = y[j] + x * self.weights[i][j].value
-        return y
+        pass
         # END ASSIGN1.5
 
 
 def default_log_fn(epoch, total_loss, correct, losses):
-    print("Epoch ", epoch, " loss ", total_loss, "correct", correct)
+    pass
 
 
 class ScalarTrain:
@@ -63,9 +57,7 @@ class ScalarTrain:
         self.model = Network(self.hidden_layers)
 
     def run_one(self, x):
-        return self.model.forward(
-            (minitorch.Scalar(x[0], name="x_1"), minitorch.Scalar(x[1], name="x_2"))
-        )
+        pass
 
     def train(self, data, learning_rate, max_epochs=500, log_fn=default_log_fn):
         self.learning_rate = learning_rate

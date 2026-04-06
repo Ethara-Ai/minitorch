@@ -7,8 +7,7 @@ import minitorch
 
 
 def RParam(*shape):
-    r = 2 * (minitorch.rand(shape) - 0.5)
-    return minitorch.Parameter(r)
+    pass
 
 
 class Network(minitorch.Module):
@@ -22,9 +21,7 @@ class Network(minitorch.Module):
 
     def forward(self, x):
         # ASSIGN2.5
-        h = self.layer1.forward(x).relu()
-        h = self.layer2.forward(h).relu()
-        return self.layer3.forward(h).sigmoid()
+        pass
         # END ASSIGN2.5
 
 
@@ -37,16 +34,12 @@ class Linear(minitorch.Module):
 
     def forward(self, x):
         # ASSIGN2.5
-        batch, in_size = x.shape
-        return (
-            self.weights.value.view(1, in_size, self.out_size)
-            * x.view(batch, in_size, 1)
-        ).sum(1).view(batch, self.out_size) + self.bias.value.view(self.out_size)
+        pass
         # END ASSIGN2.5
 
 
 def default_log_fn(epoch, total_loss, correct, losses):
-    print("Epoch ", epoch, " loss ", total_loss, "correct", correct)
+    pass
 
 
 class TensorTrain:
@@ -55,10 +48,10 @@ class TensorTrain:
         self.model = Network(hidden_layers)
 
     def run_one(self, x):
-        return self.model.forward(minitorch.tensor([x]))
+        pass
 
     def run_many(self, X):
-        return self.model.forward(minitorch.tensor(X))
+        pass
 
     def train(self, data, learning_rate, max_epochs=500, log_fn=default_log_fn):
 

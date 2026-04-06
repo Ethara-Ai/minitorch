@@ -49,28 +49,13 @@ class SentimentCNN(nn.Module):
         """
         Convolutional + max pooling layer
         """
-        # squeeze last dim to get size: (batch_size, feature_map_size, conv_seq_length)
-        x = nn.functional.relu(conv(x))
-        x_max = x.max(dim=2)[0]  # returns (batch_size, feature_map_size)
-        return x_max
+        pass
 
     # Defines how a batch of inputs, x, passes through the model layers.
     # returns a single, sigmoid-activated class score as output.
     def forward(self, embeds):
         # permute embedding dim to input channels (batch_size x in_channels x seq_length)
-        x = embeds.permute(0, 2, 1)
-
-        # get output of each conv-pool layer
-        conv_results = [self.conv_and_pool(x, conv) for conv in self.convs]
-        # concatenate results and add dropout
-        x = torch.cat(conv_results, 1)
-        x = self.dropout(x)
-
-        # final logit
-        logit = self.fc(x)
-
-        # sigmoid-activated --> a class score
-        return self.sig(logit)
+        pass
 
 
 # training loop

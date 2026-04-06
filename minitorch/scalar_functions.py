@@ -15,16 +15,12 @@ if TYPE_CHECKING:
 
 def wrap_tuple(x):  # type: ignore
     "Turn a possible value into a tuple"
-    if isinstance(x, tuple):
-        return x
-    return (x,)
+    pass
 
 
 def unwrap_tuple(x):  # type: ignore
     "Turn a singleton tuple into a value"
-    if len(x) == 1:
-        return x[0]
-    return x
+    pass
 
 
 class ScalarFunction:
@@ -38,34 +34,15 @@ class ScalarFunction:
 
     @classmethod
     def _backward(cls, ctx: Context, d_out: float) -> Tuple[float, ...]:
-        return wrap_tuple(cls.backward(ctx, d_out))  # type: ignore
+        pass
 
     @classmethod
     def _forward(cls, ctx: Context, *inps: float) -> float:
-        return cls.forward(ctx, *inps)  # type: ignore
+        pass
 
     @classmethod
     def apply(cls, *vals: "ScalarLike") -> Scalar:
-        raw_vals = []
-        scalars = []
-        for v in vals:
-            if isinstance(v, minitorch.scalar.Scalar):
-                scalars.append(v)
-                raw_vals.append(v.data)
-            else:
-                scalars.append(minitorch.scalar.Scalar(v))
-                raw_vals.append(v)
-
-        # Create the context.
-        ctx = Context(False)
-
-        # Call forward with the variables.
-        c = cls._forward(ctx, *raw_vals)
-        assert isinstance(c, float), "Expected return type float got %s" % (type(c))
-
-        # Create a new variable from the result with a new history.
-        back = minitorch.scalar.ScalarHistory(cls, ctx, scalars)
-        return minitorch.scalar.Scalar(c, back)
+        pass
 
 
 # Examples
@@ -74,11 +51,11 @@ class Add(ScalarFunction):
 
     @staticmethod
     def forward(ctx: Context, a: float, b: float) -> float:
-        return a + b
+        pass
 
     @staticmethod
     def backward(ctx: Context, d_output: float) -> Tuple[float, ...]:
-        return d_output, d_output
+        pass
 
 
 class Log(ScalarFunction):
@@ -86,13 +63,11 @@ class Log(ScalarFunction):
 
     @staticmethod
     def forward(ctx: Context, a: float) -> float:
-        ctx.save_for_backward(a)
-        return operators.log(a)
+        pass
 
     @staticmethod
     def backward(ctx: Context, d_output: float) -> float:
-        (a,) = ctx.saved_values
-        return operators.log_back(a, d_output)
+        pass
 
 
 # To implement.

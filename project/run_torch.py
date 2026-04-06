@@ -4,7 +4,7 @@ import minitorch
 
 
 def default_log_fn(epoch, total_loss, correct, losses):
-    print("Epoch ", epoch, " loss ", total_loss, "correct", correct)
+    pass
 
 
 class Network(torch.nn.Module):
@@ -17,9 +17,7 @@ class Network(torch.nn.Module):
         self.layer3 = Linear(hidden_layers, 1)
 
     def forward(self, x):
-        h = self.layer1.forward(x).relu()
-        h = self.layer2.forward(h).relu()
-        return self.layer3.forward(h).sigmoid()
+        pass
 
 
 class Linear(torch.nn.Module):
@@ -29,7 +27,7 @@ class Linear(torch.nn.Module):
         self.bias = torch.nn.Parameter(2 * (torch.rand((out_size,)) - 0.5))
 
     def forward(self, x):
-        return x @ self.weight + self.bias
+        pass
 
 
 class TorchTrain:
@@ -38,10 +36,10 @@ class TorchTrain:
         self.model = Network(hidden_layers)
 
     def run_one(self, x):
-        return self.model.forward(torch.tensor([x]))
+        pass
 
     def run_many(self, X):
-        return self.model.forward(torch.tensor(X)).detach()
+        pass
 
     def train(
         self,

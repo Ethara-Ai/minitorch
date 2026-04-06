@@ -106,12 +106,7 @@ def shape_broadcast(shape1: UserShape, shape2: UserShape) -> UserShape:
 
 
 def strides_from_shape(shape: UserShape) -> UserStrides:
-    layout = [1]
-    offset = 1
-    for s in reversed(shape):
-        layout.append(s * offset)
-        offset = s * offset
-    return tuple(reversed(layout[:-1]))
+    pass
 
 
 class TensorData:
@@ -149,8 +144,7 @@ class TensorData:
         assert len(self._storage) == self.size
 
     def to_cuda_(self) -> None:  # pragma: no cover
-        if not numba.cuda.is_cuda_array(self._storage):
-            self._storage = numba.cuda.to_device(self._storage)
+        pass
 
     def is_contiguous(self) -> bool:
         """
@@ -159,59 +153,29 @@ class TensorData:
         Returns:
             bool : True if contiguous
         """
-        last = 1e9
-        for stride in self._strides:
-            if stride > last:
-                return False
-            last = stride
-        return True
+        pass
 
     @staticmethod
     def shape_broadcast(shape_a: UserShape, shape_b: UserShape) -> UserShape:
-        return shape_broadcast(shape_a, shape_b)
+        pass
 
     def index(self, index: Union[int, UserIndex]) -> int:
-        if isinstance(index, int):
-            aindex: Index = array([index])
-        if isinstance(index, tuple):
-            aindex = array(index)
-
-        # Pretend 0-dim shape is 1-dim shape of singleton
-        shape = self.shape
-        if len(shape) == 0 and len(aindex) != 0:
-            shape = (1,)
-
-        # Check for errors
-        if aindex.shape[0] != len(self.shape):
-            raise IndexingError(f"Index {aindex} must be size of {self.shape}.")
-        for i, ind in enumerate(aindex):
-            if ind >= self.shape[i]:
-                raise IndexingError(f"Index {aindex} out of range {self.shape}.")
-            if ind < 0:
-                raise IndexingError(f"Negative indexing for {aindex} not supported.")
-
-        # Call fast indexing.
-        return index_to_position(array(index), self._strides)
+        pass
 
     def indices(self) -> Iterable[UserIndex]:
-        lshape: Shape = array(self.shape)
-        out_index: Index = array(self.shape)
-        for i in range(self.size):
-            to_index(i, lshape, out_index)
-            yield tuple(out_index)
+        pass
 
     def sample(self) -> UserIndex:
-        return tuple((random.randint(0, s - 1) for s in self.shape))
+        pass
 
     def get(self, key: UserIndex) -> float:
-        x: float = self._storage[self.index(key)]
-        return x
+        pass
 
     def set(self, key: UserIndex, val: float) -> None:
-        self._storage[self.index(key)] = val
+        pass
 
     def tuple(self) -> Tuple[Storage, Shape, Strides]:
-        return (self._storage, self._shape, self._strides)
+        pass
 
     def permute(self, *order: int) -> TensorData:
         """
@@ -223,33 +187,7 @@ class TensorData:
         Returns:
             New `TensorData` with the same storage and a new dimension order.
         """
-        assert list(sorted(order)) == list(
-            range(len(self.shape))
-        ), f"Must give a position to each dimension. Shape: {self.shape} Order: {order}"
-
-        # TODO: Implement for Task 2.1.
-        raise NotImplementedError('Need to implement for Task 2.1')
+        pass
 
     def to_string(self) -> str:
-        s = ""
-        for index in self.indices():
-            l = ""
-            for i in range(len(index) - 1, -1, -1):
-                if index[i] == 0:
-                    l = "\n%s[" % ("\t" * i) + l
-                else:
-                    break
-            s += l
-            v = self.get(index)
-            s += f"{v:3.2f}"
-            l = ""
-            for i in range(len(index) - 1, -1, -1):
-                if index[i] == self.shape[i] - 1:
-                    l += "]"
-                else:
-                    break
-            if l:
-                s += l
-            else:
-                s += " "
-        return s
+        pass

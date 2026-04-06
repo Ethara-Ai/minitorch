@@ -18,13 +18,7 @@ def tile(input: Tensor, kernel: Tuple[int, int]) -> Tuple[Tensor, int, int]:
     Returns:
         Tensor of size batch x channel x new_height x new_width x (kernel_height * kernel_width) as well as the new_height and new_width value.
     """
-
-    batch, channel, height, width = input.shape
-    kh, kw = kernel
-    assert height % kh == 0
-    assert width % kw == 0
-    # TODO: Implement for Task 4.3.
-    raise NotImplementedError('Need to implement for Task 4.3')
+    pass
 
 
 def avgpool2d(input: Tensor, kernel: Tuple[int, int]) -> Tensor:
@@ -38,9 +32,7 @@ def avgpool2d(input: Tensor, kernel: Tuple[int, int]) -> Tensor:
     Returns:
         Pooled tensor
     """
-    batch, channel, height, width = input.shape
-    # TODO: Implement for Task 4.3.
-    raise NotImplementedError('Need to implement for Task 4.3')
+    pass
 
 
 max_reduce = FastOps.reduce(operators.max, -1e9)
@@ -59,8 +51,7 @@ def argmax(input: Tensor, dim: int) -> Tensor:
         :class:`Tensor` : tensor with 1 on highest cell in dim, 0 otherwise
 
     """
-    out = max_reduce(input, dim)
-    return out == input
+    pass
 
 
 class Max(Function):
@@ -78,7 +69,7 @@ class Max(Function):
 
 
 def max(input: Tensor, dim: int) -> Tensor:
-    return Max.apply(input, input._ensure_tensor(dim))
+    pass
 
 
 def softmax(input: Tensor, dim: int) -> Tensor:
@@ -130,9 +121,7 @@ def maxpool2d(input: Tensor, kernel: Tuple[int, int]) -> Tensor:
     Returns:
         Tensor : pooled tensor
     """
-    batch, channel, height, width = input.shape
-    # TODO: Implement for Task 4.4.
-    raise NotImplementedError('Need to implement for Task 4.4')
+    pass
 
 
 def dropout(input: Tensor, rate: float, ignore: bool = False) -> Tensor:
